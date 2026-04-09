@@ -1,0 +1,472 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juguería - App de Pedidos</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#2d7a3a;--green-light:#e8f5e9;--green-mid:#4caf50;
+  --orange:#e65c00;--orange-light:#fff3e0;--orange-mid:#ff8c00;
+  --yellow:#f9a825;--yellow-light:#fffde7;
+  --wood:#8B5E3C;--wood-light:#d4a97a;--wood-bg:#f5ede3;
+  --white:#ffffff;--gray:#666;--light:#f9f9f7;
+  --shadow:0 2px 12px rgba(0,0,0,0.10);
+}
+body{font-family:'Nunito',sans-serif;background:var(--light);color:#222;min-height:100vh;}
+.header{background:linear-gradient(135deg,#1b5e20 0%,#2d7a3a 50%,#388e3c 100%);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.2);}
+.logo{font-family:'Pacifico',cursive;color:#fff;font-size:26px;letter-spacing:1px;text-shadow:2px 2px 4px rgba(0,0,0,0.3);}
+.logo span{color:var(--yellow);}
+.cart-btn{background:var(--orange);border:none;border-radius:50px;padding:10px 18px;color:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 3px 8px rgba(230,92,0,0.4);transition:transform 0.15s;}
+.cart-btn:hover{transform:scale(1.05);}
+.cart-badge{background:#fff;color:var(--orange);border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;}
+.hero{background:linear-gradient(135deg,#fff8e1 0%,#ffecb3 50%,#ffe082 100%);padding:24px 20px;text-align:center;border-bottom:4px solid var(--wood-light);}
+.hero h2{font-family:'Pacifico',cursive;font-size:22px;color:var(--orange);margin-bottom:6px;}
+.hero p{color:var(--gray);font-size:14px;}
+.tabs{display:flex;background:#fff;border-bottom:3px solid var(--green-light);overflow-x:auto;position:sticky;top:64px;z-index:90;box-shadow:0 2px 4px rgba(0,0,0,0.06);}
+.tab{flex:1;min-width:80px;padding:12px 6px;text-align:center;border:none;background:none;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:12px;color:var(--gray);transition:all 0.2s;border-bottom:3px solid transparent;margin-bottom:-3px;}
+.tab.active{color:var(--green);border-bottom-color:var(--green);background:var(--green-light);}
+.tab-icon{display:block;font-size:20px;margin-bottom:2px;}
+.section{padding:20px 16px;}
+.section-title{font-family:'Pacifico',cursive;font-size:20px;color:var(--green);margin-bottom:4px;}
+.section-sub{color:var(--gray);font-size:13px;margin-bottom:16px;}
+.wood-divider{height:8px;background:linear-gradient(90deg,var(--wood-light),var(--wood),var(--wood-light));border-radius:4px;margin:0 0 20px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);transition:transform 0.2s;}
+.card:hover{transform:translateY(-3px);}
+.card-icon{padding:0;height:100px;overflow:hidden;}
+.card-body{padding:12px;}
+.card-name{font-weight:800;font-size:14px;color:#222;line-height:1.3;margin-bottom:4px;}
+.card-price{color:var(--orange);font-weight:900;font-size:16px;margin-bottom:10px;}
+.card-controls{display:flex;align-items:center;gap:6px;}
+.qty-btn{width:30px;height:30px;border-radius:50%;border:2px solid var(--green-mid);background:#fff;color:var(--green);font-size:18px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s;}
+.qty-btn:hover{background:var(--green-mid);color:#fff;}
+.qty-display{font-weight:800;font-size:16px;min-width:24px;text-align:center;}
+.add-btn{flex:1;background:var(--green);color:#fff;border:none;border-radius:20px;padding:8px 6px;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:background 0.15s;}
+.add-btn:hover{background:#1b5e20;}
+.add-btn.added{background:var(--orange);}
+.special-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;}
+.special-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.12);transition:transform 0.2s;}
+.special-card:hover{transform:translateY(-4px);}
+.special-art{width:100%;height:130px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.special-card-body{padding:14px;}
+.special-num{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--gray);margin-bottom:2px;}
+.special-name{font-family:'Pacifico',cursive;font-size:17px;color:var(--green);margin-bottom:8px;line-height:1.2;}
+.ingredients-list{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px;}
+.ing-pill{background:var(--green-light);color:var(--green);font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;border:1px solid #c8e6c9;}
+.special-price{color:var(--orange);font-weight:900;font-size:17px;margin-bottom:10px;}
+.special-controls{display:flex;align-items:center;gap:6px;}
+.jerez-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;}
+.jerez-card{background:linear-gradient(135deg,#3d1a00,#6b2d0a);border-radius:20px;overflow:hidden;box-shadow:0 4px 16px rgba(61,26,0,0.3);transition:transform 0.2s;}
+.jerez-card:hover{transform:translateY(-3px);}
+.jerez-art{height:110px;display:flex;align-items:center;justify-content:center;}
+.jerez-body{padding:12px;}
+.jerez-name{font-weight:800;font-size:14px;color:#ffcc80;margin-bottom:4px;}
+.jerez-desc{font-size:12px;color:#ffb74d;margin-bottom:8px;line-height:1.3;}
+.jerez-price{color:#ffd54f;font-weight:900;font-size:15px;margin-bottom:10px;}
+.jerez-add-btn{width:100%;background:linear-gradient(135deg,#e65c00,#ff8c00);color:#fff;border:none;border-radius:20px;padding:8px;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;cursor:pointer;}
+.toppings-box{background:var(--wood-bg);border:2px dashed var(--wood-light);border-radius:16px;padding:16px;margin-top:16px;}
+.toppings-title{font-weight:800;color:var(--wood);font-size:15px;margin-bottom:12px;}
+.toppings-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+.topping-item{display:flex;align-items:center;gap:8px;cursor:pointer;background:#fff;border-radius:12px;padding:10px;border:2px solid transparent;transition:all 0.15s;}
+.topping-item.selected{border-color:var(--orange);background:var(--orange-light);}
+.topping-name{font-weight:700;font-size:13px;color:#333;}
+.topping-price{font-size:11px;color:var(--orange);font-weight:800;}
+.topping-check{width:20px;height:20px;border-radius:50%;border:2px solid #ccc;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;transition:all 0.15s;}
+.topping-item.selected .topping-check{background:var(--orange);border-color:var(--orange);color:#fff;}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;display:none;}
+.overlay.open{display:block;}
+.cart-panel{position:fixed;right:0;top:0;bottom:0;width:min(380px,100vw);background:#fff;z-index:300;display:flex;flex-direction:column;transform:translateX(100%);transition:transform 0.3s ease;box-shadow:-4px 0 20px rgba(0,0,0,0.15);}
+.cart-panel.open{transform:translateX(0);}
+.cart-header{background:var(--green);padding:20px;display:flex;align-items:center;justify-content:space-between;}
+.cart-header h3{color:#fff;font-size:20px;font-family:'Pacifico',cursive;}
+.close-btn{background:rgba(255,255,255,0.2);border:none;color:#fff;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.cart-items{flex:1;overflow-y:auto;padding:16px;}
+.cart-empty{text-align:center;padding:40px 20px;color:var(--gray);}
+.cart-empty .empty-icon{font-size:48px;margin-bottom:12px;}
+.cart-item{display:flex;align-items:center;gap:12px;padding:12px;background:var(--light);border-radius:12px;margin-bottom:8px;}
+.ci-icon{font-size:24px;flex-shrink:0;}
+.ci-info{flex:1;}
+.ci-name{font-weight:700;font-size:14px;line-height:1.3;}
+.ci-toppings{font-size:11px;color:var(--gray);margin-top:2px;}
+.ci-price{font-weight:900;color:var(--orange);font-size:15px;}
+.ci-controls{display:flex;align-items:center;gap:4px;}
+.ci-btn{width:28px;height:28px;border-radius:50%;border:2px solid #ddd;background:#fff;color:#333;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:900;}
+.ci-btn:hover{border-color:var(--orange);color:var(--orange);}
+.ci-qty{font-weight:800;min-width:20px;text-align:center;font-size:14px;}
+.remove-btn{background:none;border:none;color:#ccc;font-size:18px;cursor:pointer;padding:4px;}
+.remove-btn:hover{color:#e53935;}
+.cart-footer{border-top:2px solid var(--green-light);padding:16px;}
+.total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.total-label{font-weight:700;font-size:16px;color:var(--gray);}
+.total-amount{font-weight:900;font-size:24px;color:var(--green);}
+.form-group{margin-bottom:10px;}
+.form-group label{display:block;font-weight:700;font-size:13px;color:var(--gray);margin-bottom:4px;}
+.form-group input{width:100%;padding:10px 14px;border:2px solid #e0e0e0;border-radius:10px;font-family:'Nunito',sans-serif;font-size:14px;outline:none;transition:border 0.2s;}
+.form-group input:focus{border-color:var(--green-mid);}
+.delivery-toggle{display:flex;gap:8px;margin-bottom:12px;}
+.delivery-opt{flex:1;padding:10px;border:2px solid #e0e0e0;border-radius:10px;text-align:center;cursor:pointer;font-weight:700;font-size:13px;transition:all 0.15s;}
+.delivery-opt.active{border-color:var(--orange);background:var(--orange-light);color:var(--orange);}
+.order-btn{width:100%;background:linear-gradient(135deg,var(--orange),var(--orange-mid));color:#fff;border:none;border-radius:14px;padding:16px;font-family:'Nunito',sans-serif;font-weight:900;font-size:17px;cursor:pointer;box-shadow:0 4px 12px rgba(230,92,0,0.35);transition:transform 0.15s;}
+.order-btn:hover{transform:scale(1.02);}
+.invoice-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:400;align-items:center;justify-content:center;padding:20px;display:none;}
+.invoice-overlay.open{display:flex;}
+.invoice-box{background:#fff;border-radius:20px;width:100%;max-width:420px;max-height:85vh;overflow-y:auto;box-shadow:0 8px 40px rgba(0,0,0,0.3);}
+.inv-header{background:linear-gradient(135deg,#1b5e20,#2d7a3a);padding:24px;text-align:center;border-radius:20px 20px 0 0;}
+.inv-logo{font-family:'Pacifico',cursive;color:#fff;font-size:28px;}
+.inv-logo span{color:var(--yellow);}
+.inv-subtitle{color:rgba(255,255,255,0.8);font-size:13px;margin-top:4px;}
+.inv-body{padding:20px;}
+.inv-label{font-size:11px;font-weight:800;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.inv-value{font-size:15px;font-weight:700;}
+.inv-divider{height:1px;background:#eee;margin:16px 0;}
+.inv-item{display:flex;justify-content:space-between;padding:6px 0;font-size:14px;border-bottom:1px dashed #f0f0f0;}
+.inv-item-name{color:#444;flex:1;}
+.inv-item-price{font-weight:700;color:var(--orange);margin-left:8px;}
+.inv-total-row{display:flex;justify-content:space-between;font-size:20px;font-weight:900;margin-top:12px;color:var(--green);}
+.inv-footer{background:var(--green-light);padding:16px;text-align:center;border-radius:0 0 20px 20px;}
+.inv-footer p{font-size:13px;color:var(--green);font-weight:700;}
+.inv-actions{display:flex;gap:10px;padding:0 20px 20px;}
+.inv-btn{flex:1;padding:12px;border-radius:12px;border:none;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:transform 0.15s;}
+.inv-btn:hover{transform:scale(1.02);}
+.inv-btn.whatsapp{background:#25d366;color:#fff;}
+.inv-btn.close{background:var(--orange);color:#fff;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">Jugue<span>ría</span> 🍊</div>
+  <button class="cart-btn" onclick="toggleCart()">
+    🛒 <span id="cart-count-label">Mi Orden</span>
+    <span class="cart-badge" id="cart-badge">0</span>
+  </button>
+</div>
+
+<div class="hero">
+  <h2>¡Fresco & Natural!</h2>
+  <p>Jugos, licuados y cocteles de fruta hechos al momento 🌿</p>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showSection('licuados',this)"><span class="tab-icon">🥤</span>Licuados</button>
+  <button class="tab" onclick="showSection('jugos',this)"><span class="tab-icon">🍊</span>Jugos</button>
+  <button class="tab" onclick="showSection('especiales',this)"><span class="tab-icon">⭐</span>Especiales</button>
+  <button class="tab" onclick="showSection('jerez',this)"><span class="tab-icon">🍷</span>Jerez</button>
+  <button class="tab" onclick="showSection('cocteles',this)"><span class="tab-icon">🍓</span>Cocteles</button>
+</div>
+
+<div class="section" id="section-licuados">
+  <div class="section-title">🥤 Licuados</div>
+  <div class="section-sub">Smoothies naturales preparados al momento</div>
+  <div class="wood-divider"></div>
+  <div class="grid" id="grid-licuados"></div>
+</div>
+
+<div class="section" id="section-jugos" style="display:none">
+  <div class="section-title">🍊 Jugos Naturales</div>
+  <div class="section-sub">Jugos frescos exprimidos en el momento</div>
+  <div class="wood-divider"></div>
+  <div class="grid" id="grid-jugos"></div>
+</div>
+
+<div class="section" id="section-especiales" style="display:none">
+  <div class="section-title">⭐ Jugos Especiales</div>
+  <div class="section-sub">Mezclas únicas con nombre y sazón propios</div>
+  <div class="wood-divider"></div>
+  <div class="special-grid" id="grid-especiales"></div>
+</div>
+
+<div class="section" id="section-jerez" style="display:none">
+  <div class="section-title" style="color:#8B1A1A;">🍷 Jerez 3 Coronas</div>
+  <div class="section-sub">Bebida tradicional con el sabor de siempre</div>
+  <div class="wood-divider"></div>
+  <div class="jerez-grid" id="grid-jerez"></div>
+</div>
+
+<div class="section" id="section-cocteles" style="display:none">
+  <div class="section-title">🍓 Cocteles de Fruta</div>
+  <div class="section-sub">Combinaciones deliciosas de fruta fresca</div>
+  <div class="wood-divider"></div>
+  <div class="grid" id="grid-cocteles"></div>
+  <div class="toppings-box">
+    <div class="toppings-title">✨ Agrega toppings a tu coctel (+$5 c/u)</div>
+    <div class="toppings-grid" id="toppings-grid"></div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cart-panel">
+  <div class="cart-header">
+    <h3>🛒 Mi Orden</h3>
+    <button class="close-btn" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty"><div class="empty-icon">🛒</div><p>Tu orden está vacía</p></div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="total-row">
+      <span class="total-label">Total:</span>
+      <span class="total-amount" id="cart-total">$0.00</span>
+    </div>
+    <div class="form-group"><label>Nombre</label><input type="text" id="customer-name" placeholder="Tu nombre completo"></div>
+    <div class="form-group"><label>Teléfono</label><input type="tel" id="customer-phone" placeholder="55 1234 5678"></div>
+    <div class="form-group"><label>Tipo de entrega</label></div>
+    <div class="delivery-toggle">
+      <div class="delivery-opt active" id="pickup-opt" onclick="setDelivery('pickup')">🏪 Recoger</div>
+      <div class="delivery-opt" id="delivery-opt" onclick="setDelivery('delivery')">🛵 Domicilio</div>
+    </div>
+    <button class="order-btn" onclick="placeOrder()">Hacer Pedido 🎉</button>
+  </div>
+</div>
+
+<div class="invoice-overlay" id="invoice-overlay">
+  <div class="invoice-box">
+    <div class="inv-header">
+      <div class="inv-logo">Jugue<span>ría</span> 🍊</div>
+      <div class="inv-subtitle">¡Gracias por tu pedido!</div>
+    </div>
+    <div class="inv-body" id="invoice-body"></div>
+    <div class="inv-actions">
+      <button class="inv-btn whatsapp" onclick="sendWhatsApp()">📲 WhatsApp</button>
+      <button class="inv-btn close" onclick="closeInvoice()">✓ Cerrar</button>
+    </div>
+    <div class="inv-footer"><p>💚 Hecho con amor y fruta fresca 💚</p></div>
+  </div>
+</div>
+
+<script>
+const PRODUCTS={
+  licuados:[
+    {id:'l1',name:'Fresa',icon:'🍓',price:35,category:'licuados'},
+    {id:'l2',name:'Avena',icon:'🌾',price:35,category:'licuados'},
+    {id:'l3',name:'Chocolate',icon:'🍫',price:35,category:'licuados'},
+    {id:'l4',name:'Plátano',icon:'🍌',price:35,category:'licuados'},
+    {id:'l5',name:'Papaya',icon:'🟡',price:35,category:'licuados'},
+    {id:'l6',name:'Gansito',icon:'🍰',price:35,category:'licuados'},
+    {id:'l7',name:'Mazapán',icon:'🍬',price:35,category:'licuados'},
+    {id:'l8',name:'Granola',icon:'🌻',price:35,category:'licuados'},
+    {id:'l9',name:'Nuez',icon:'🥜',price:35,category:'licuados'},
+    {id:'l10',name:'Mixtos',icon:'🎨',price:45,category:'licuados'},
+  ],
+  jugos:[
+    {id:'j1',name:'Naranja',icon:'🍊',price:25,category:'jugos'},
+    {id:'j2',name:'Toronja',icon:'🟠',price:30,category:'jugos'},
+    {id:'j3',name:'Zanahoria',icon:'🥕',price:30,category:'jugos'},
+  ],
+  cocteles:[
+    {id:'c1',name:'Papaya',icon:'🟡',price:40,category:'cocteles'},
+    {id:'c2',name:'Manzana / Plátano / Fresa',icon:'🍎',price:45,category:'cocteles'},
+    {id:'c3',name:'Manzana / Uva / Plátano',icon:'🍇',price:45,category:'cocteles'},
+    {id:'c4',name:'Papaya / Plátano / Manzana',icon:'🍌',price:45,category:'cocteles'},
+    {id:'c5',name:'Sandía',icon:'🍉',price:40,category:'cocteles'},
+  ]
+};
+
+const ESPECIALES=[
+  {id:'e1',num:'Jugo 1',name:'De Tita',ingredients:['Naranja','Mango','Papaya'],price:35,colors:['#ff8c00','#ffa500','#ff6b35'],icons:['🍊','🥭','🟡']},
+  {id:'e2',num:'Jugo 2',name:'De Kenya',ingredients:['Naranja','Mango','Papaya'],price:35,colors:['#e65c00','#ff7043','#ffab40'],icons:['🍊','🥭','🟡']},
+  {id:'e3',num:'Jugo 3',name:'Sabroso',ingredients:['Naranja','Fresa','Mango'],price:40,colors:['#e91e63','#ff8c00','#ff4081'],icons:['🍊','🍓','🥭']},
+  {id:'e4',num:'Jugo 4',name:'Vampirito',ingredients:['Naranja','Betabel','Zanahoria'],price:40,colors:['#880e4f','#c62828','#9c0042'],icons:['🍊','🟣','🥕']},
+  {id:'e5',num:'Jugo 5',name:'Glotón',ingredients:['Naranja','Papaya','Zanahoria','Piña','Fresa','Guayaba'],price:50,colors:['#f9a825','#ff8c00','#e65c00'],icons:['🍊','🟡','🥕','🍍','🍓','🍐']},
+  {id:'e6',num:'Jugo 6',name:'Para Refrescarte',ingredients:['Naranja','Toronja','Mango','Piña'],price:45,colors:['#00897b','#26a69a','#4db6ac'],icons:['🍊','🟠','🥭','🍍']},
+  {id:'e7',num:'Jugo 7',name:'Jugo Verde',ingredients:['Naranja','Apio','Espinaca','Piña','Nopal','Pepino'],price:45,colors:['#1b5e20','#2e7d32','#388e3c'],icons:['🍊','🌿','🥬','🍍','🌵','🥒']},
+  {id:'e8',num:'Jugo 8',name:'Antigripal',ingredients:['Naranja','Toronja','Piña','Limón','Guayaba','Miel','Jengibre'],price:50,colors:['#f57f17','#f9a825','#fbc02d'],icons:['🍊','🟠','🍍','🍋','🍐','🍯','🫚']},
+];
+
+const JEREZ=[
+  {id:'jr1',name:'Solo',desc:'Jerez 3 Coronas puro, sabor tradicional',price:30,colors:['#6b2d0a','#4a1a00'],icon:'🍷'},
+  {id:'jr2',name:'Con Huevo',desc:'Jerez con huevo batido, nutritivo y energético',price:35,colors:['#7b3f00','#5d2500'],icon:'🥚'},
+  {id:'jr3',name:'Polla Canela',desc:'Jerez con leche, canela y especias',price:40,colors:['#7a1900','#5c0f00'],icon:'🥛'},
+  {id:'jr4',name:'Leche Huevo',desc:'Jerez con leche entera y huevo, bebida clásica',price:40,colors:['#5d3400','#3b2000'],icon:'🍼'},
+];
+
+const TOPPINGS=[
+  {id:'t1',name:'Miel',icon:'🍯',price:5},
+  {id:'t2',name:'Pasas',icon:'🍇',price:5},
+  {id:'t3',name:'Granola',icon:'🌾',price:5},
+  {id:'t4',name:'Amaranto',icon:'✨',price:5},
+];
+
+let cart=[],selectedToppings=[],deliveryType='pickup',cartOpen=false,quantities={};
+
+function showSection(name,tab){
+  document.querySelectorAll('.section').forEach(s=>s.style.display='none');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('section-'+name).style.display='block';
+  tab.classList.add('active');
+}
+
+function makeLicuadoSVG(icon,cat){
+  const g1=cat==='jugos'?'#fff3e0':cat==='cocteles'?'#fce4ec':'#e8f5e9';
+  const g2=cat==='jugos'?'#ffe0b2':cat==='cocteles'?'#f8bbd0':'#fffde7';
+  return `<svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><defs><linearGradient id="lg${Math.random().toString(36).slice(2)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${g1}"/><stop offset="100%" stop-color="${g2}"/></linearGradient></defs><rect width="120" height="100" fill="${g1}"/><text x="60" y="62" font-size="46" text-anchor="middle">${icon}</text></svg>`;
+}
+
+function makeSpecialSVG(e){
+  const c1=e.colors[0],c2=e.colors[1]||e.colors[0],c3=e.colors[2]||e.colors[0];
+  const icons=e.icons.slice(0,3);
+  const uid='s'+e.id;
+  return `<svg viewBox="0 0 180 130" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><defs><linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}" stop-opacity="0.25"/><stop offset="100%" stop-color="${c3}" stop-opacity="0.15"/></linearGradient></defs><rect width="180" height="130" fill="url(#${uid})"/><circle cx="30" cy="30" r="28" fill="${c1}" fill-opacity="0.18"/><circle cx="150" cy="100" r="24" fill="${c2}" fill-opacity="0.18"/><polygon points="55,20 125,20 115,105 65,105" fill="#fff" fill-opacity="0.7" stroke="#ddd" stroke-width="1"/><polygon points="58,28 122,28 112,70 68,70" fill="${c1}" fill-opacity="0.55"/><polygon points="68,70 112,70 115,105 65,105" fill="${c2}" fill-opacity="0.45"/><rect x="100" y="10" width="5" height="60" rx="2.5" fill="${c3}" fill-opacity="0.8"/><text x="28" y="58" font-size="22" text-anchor="middle">${icons[0]||'🍊'}</text><text x="148" y="50" font-size="20" text-anchor="middle">${icons[1]||'🥭'}</text><text x="148" y="95" font-size="18" text-anchor="middle">${icons[2]||'🍓'}</text><ellipse cx="72" cy="35" rx="6" ry="14" fill="#fff" fill-opacity="0.35" transform="rotate(-15,72,35)"/></svg>`;
+}
+
+function makeJerezSVG(j){
+  const uid='j'+j.id;
+  return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><defs><linearGradient id="${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${j.colors[0]}"/><stop offset="100%" stop-color="${j.colors[1]}"/></linearGradient></defs><rect width="120" height="110" fill="url(#${uid})"/><rect x="42" y="10" width="18" height="14" rx="3" fill="#c9a86c" fill-opacity="0.7"/><path d="M36,24 C34,30 32,40 32,55 L32,85 C32,90 37,95 60,95 C83,95 88,90 88,85 L88,55 C88,40 86,30 84,24 Z" fill="#8b4513" fill-opacity="0.85"/><path d="M36,24 C34,30 32,40 32,55 L32,70 C32,70 60,75 88,70 L88,55 C88,40 86,30 84,24 Z" fill="#a0522d" fill-opacity="0.6"/><text x="60" y="78" font-size="12" text-anchor="middle" fill="#ffd54f" font-weight="bold">3</text><text x="60" y="88" font-size="9" text-anchor="middle" fill="#ffcc80">CORONAS</text><text x="100" y="28" font-size="20" text-anchor="middle">${j.icon}</text></svg>`;
+}
+
+function renderCards(category){
+  const grid=document.getElementById('grid-'+category);
+  if(!grid)return;
+  grid.innerHTML='';
+  PRODUCTS[category].forEach(p=>{
+    quantities[p.id]=quantities[p.id]||1;
+    const div=document.createElement('div');
+    div.className=`card ${category==='jugos'?'juice':category==='cocteles'?'coctel':'licuado'}`;
+    div.innerHTML=`<div class="card-icon">${makeLicuadoSVG(p.icon,category)}</div><div class="card-body"><div class="card-name">${p.name}</div><div class="card-price">$${p.price}.00</div><div class="card-controls"><button class="qty-btn" onclick="changeQty('${p.id}',-1)">−</button><span class="qty-display" id="qty-${p.id}">${quantities[p.id]}</span><button class="qty-btn" onclick="changeQty('${p.id}',1)">+</button></div><button class="add-btn" id="add-${p.id}" onclick="addToCart('${p.id}','${category}')">+ Agregar</button></div>`;
+    grid.appendChild(div);
+  });
+}
+
+function renderEspeciales(){
+  const grid=document.getElementById('grid-especiales');
+  grid.innerHTML='';
+  ESPECIALES.forEach(e=>{
+    quantities[e.id]=quantities[e.id]||1;
+    const div=document.createElement('div');
+    div.className='special-card';
+    div.innerHTML=`<div class="special-art">${makeSpecialSVG(e)}</div><div class="special-card-body"><div class="special-num">${e.num}</div><div class="special-name">${e.name}</div><div class="ingredients-list">${e.ingredients.map((ing,i)=>`<span class="ing-pill">${e.icons[i]||''} ${ing}</span>`).join('')}</div><div class="special-price">$${e.price}.00</div><div class="special-controls"><button class="qty-btn" onclick="changeQty('${e.id}',-1)">−</button><span class="qty-display" id="qty-${e.id}">${quantities[e.id]}</span><button class="qty-btn" onclick="changeQty('${e.id}',1)">+</button><button class="add-btn" id="add-${e.id}" onclick="addEspecial('${e.id}')">+ Agregar</button></div></div>`;
+    grid.appendChild(div);
+  });
+}
+
+function renderJerez(){
+  const grid=document.getElementById('grid-jerez');
+  grid.innerHTML='';
+  JEREZ.forEach(j=>{
+    quantities[j.id]=quantities[j.id]||1;
+    const div=document.createElement('div');
+    div.className='jerez-card';
+    div.innerHTML=`<div class="jerez-art">${makeJerezSVG(j)}</div><div class="jerez-body"><div class="jerez-name">${j.name}</div><div class="jerez-desc">${j.desc}</div><div class="jerez-price">$${j.price}.00</div><div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;"><button class="qty-btn" style="border-color:#ffcc80;color:#ffcc80;" onclick="changeQty('${j.id}',-1)">−</button><span class="qty-display" id="qty-${j.id}" style="color:#fff;">${quantities[j.id]}</span><button class="qty-btn" style="border-color:#ffcc80;color:#ffcc80;" onclick="changeQty('${j.id}',1)">+</button></div><button class="jerez-add-btn" id="add-${j.id}" onclick="addJerez('${j.id}')">+ Agregar</button></div>`;
+    grid.appendChild(div);
+  });
+}
+
+function renderToppings(){
+  const grid=document.getElementById('toppings-grid');
+  grid.innerHTML='';
+  TOPPINGS.forEach(t=>{
+    const div=document.createElement('div');
+    div.className=`topping-item ${selectedToppings.includes(t.id)?'selected':''}`;
+    div.onclick=()=>toggleTopping(t.id);
+    div.innerHTML=`<div class="topping-check">${selectedToppings.includes(t.id)?'✓':''}</div><div><div class="topping-name">${t.icon} ${t.name}</div><div class="topping-price">+$${t.price}.00</div></div>`;
+    grid.appendChild(div);
+  });
+}
+
+function toggleTopping(id){const idx=selectedToppings.indexOf(id);if(idx>-1)selectedToppings.splice(idx,1);else selectedToppings.push(id);renderToppings();}
+function changeQty(id,d){quantities[id]=Math.max(1,(quantities[id]||1)+d);const el=document.getElementById('qty-'+id);if(el)el.textContent=quantities[id];}
+function flashBtn(id){const btn=document.getElementById('add-'+id);if(!btn)return;const orig=btn.textContent;btn.textContent='✓ Listo!';btn.classList.add('added');setTimeout(()=>{btn.textContent=orig;btn.classList.remove('added');},1500);}
+
+function addToCart(pid,cat){
+  const p=PRODUCTS[cat].find(x=>x.id===pid);
+  const qty=quantities[pid]||1;
+  const toppings=cat==='cocteles'?[...selectedToppings]:[];
+  const toppingCost=toppings.reduce((s,tid)=>{const t=TOPPINGS.find(x=>x.id===tid);return s+(t?t.price:0);},0);
+  const key=pid+'_'+toppings.join('');
+  const ex=cart.find(c=>c.key===key);
+  if(ex)ex.qty+=qty;else cart.push({key,id:pid,name:p.name,icon:p.icon,price:p.price,qty,toppings,toppingCost,category:cat});
+  flashBtn(pid);updateCartUI();updateBadge();
+}
+
+function addEspecial(pid){
+  const e=ESPECIALES.find(x=>x.id===pid);
+  const qty=quantities[pid]||1;
+  const ex=cart.find(c=>c.key===pid);
+  if(ex)ex.qty+=qty;else cart.push({key:pid,id:pid,name:e.name,icon:e.icons[0]||'🍊',price:e.price,qty,toppings:[],toppingCost:0,category:'especial',subtitle:e.ingredients.join(', ')});
+  flashBtn(pid);updateCartUI();updateBadge();
+}
+
+function addJerez(pid){
+  const j=JEREZ.find(x=>x.id===pid);
+  const qty=quantities[pid]||1;
+  const ex=cart.find(c=>c.key===pid);
+  if(ex)ex.qty+=qty;else cart.push({key:pid,id:pid,name:'Jerez '+j.name,icon:j.icon,price:j.price,qty,toppings:[],toppingCost:0,category:'jerez'});
+  flashBtn(pid);updateCartUI();updateBadge();
+}
+
+function removeFromCart(idx){cart.splice(idx,1);updateCartUI();updateBadge();}
+function changeCartQty(idx,d){cart[idx].qty=Math.max(1,cart[idx].qty+d);updateCartUI();updateBadge();}
+
+function updateBadge(){
+  const total=cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById('cart-badge').textContent=total;
+  document.getElementById('cart-count-label').textContent=total>0?`(${total})`:'Mi Orden';
+}
+
+function updateCartUI(){
+  const container=document.getElementById('cart-items');
+  const footer=document.getElementById('cart-footer');
+  if(cart.length===0){container.innerHTML='<div class="cart-empty"><div class="empty-icon">🛒</div><p>Tu orden está vacía</p></div>';footer.style.display='none';return;}
+  footer.style.display='block';
+  let html='';
+  cart.forEach((item,i)=>{
+    const topNames=item.toppings.map(tid=>{const t=TOPPINGS.find(x=>x.id===tid);return t?t.name:'';}).filter(Boolean).join(', ');
+    const line=(item.price+item.toppingCost)*item.qty;
+    html+=`<div class="cart-item"><div class="ci-icon">${item.icon}</div><div class="ci-info"><div class="ci-name">${item.name}</div>${item.subtitle?`<div class="ci-toppings">${item.subtitle}</div>`:''}${topNames?`<div class="ci-toppings">+ ${topNames}</div>`:''}<div class="ci-price">$${line.toFixed(2)}</div></div><div class="ci-controls"><button class="ci-btn" onclick="changeCartQty(${i},-1)">−</button><span class="ci-qty">${item.qty}</span><button class="ci-btn" onclick="changeCartQty(${i},1)">+</button></div><button class="remove-btn" onclick="removeFromCart(${i})">✕</button></div>`;
+  });
+  container.innerHTML=html;
+  const total=cart.reduce((s,c)=>s+(c.price+c.toppingCost)*c.qty,0);
+  document.getElementById('cart-total').textContent='$'+total.toFixed(2);
+}
+
+function setDelivery(type){deliveryType=type;document.getElementById('pickup-opt').classList.toggle('active',type==='pickup');document.getElementById('delivery-opt').classList.toggle('active',type==='delivery');}
+function toggleCart(){cartOpen=!cartOpen;document.getElementById('cart-panel').classList.toggle('open',cartOpen);document.getElementById('overlay').classList.toggle('open',cartOpen);}
+
+function placeOrder(){
+  const name=document.getElementById('customer-name').value.trim();
+  const phone=document.getElementById('customer-phone').value.trim();
+  if(!name||!phone){alert('Por favor completa tu nombre y teléfono 😊');return;}
+  if(cart.length===0){alert('Agrega algo a tu orden primero 🍊');return;}
+  showInvoice(name,phone);
+}
+
+function showInvoice(name,phone){
+  const total=cart.reduce((s,c)=>s+(c.price+c.toppingCost)*c.qty,0);
+  const now=new Date();
+  const dateStr=now.toLocaleDateString('es-MX',{year:'numeric',month:'long',day:'numeric'});
+  const timeStr=now.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+  const orderNum=Math.floor(Math.random()*9000)+1000;
+  let itemsHTML='';
+  cart.forEach(item=>{
+    const tops=item.toppings.map(tid=>{const t=TOPPINGS.find(x=>x.id===tid);return t?t.name:'';}).filter(Boolean).join(', ');
+    const line=(item.price+item.toppingCost)*item.qty;
+    itemsHTML+=`<div class="inv-item"><span class="inv-item-name">${item.icon} ${item.name}${tops?' (+'+tops+')':''} × ${item.qty}</span><span class="inv-item-price">$${line.toFixed(2)}</span></div>`;
+  });
+  document.getElementById('invoice-body').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;"><div><div class="inv-label">Pedido #</div><div class="inv-value" style="font-size:22px;color:var(--orange)">${orderNum}</div></div><div style="text-align:right"><div class="inv-label">Fecha</div><div class="inv-value" style="font-size:13px">${dateStr}<br>${timeStr}</div></div></div><div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:16px;"><div><div class="inv-label">Cliente</div><div class="inv-value">${name}</div></div><div><div class="inv-label">Teléfono</div><div class="inv-value">${phone}</div></div><div><div class="inv-label">Entrega</div><div class="inv-value">${deliveryType==='pickup'?'🏪 Recoger':'🛵 Domicilio'}</div></div></div><div class="inv-divider"></div><div class="inv-label">Detalle del Pedido</div><div style="margin-top:8px">${itemsHTML}</div><div class="inv-total-row"><span>Total</span><span>$${total.toFixed(2)} MXN</span></div><div class="inv-divider"></div><div style="text-align:center;font-size:13px;color:var(--gray)">¡Preparando tu pedido con mucho amor! 💚</div>`;
+  window._invoiceData={name,phone,orderNum,total,items:cart.map(c=>({...c})),delivery:deliveryType,date:dateStr+' '+timeStr};
+  document.getElementById('invoice-overlay').classList.add('open');
+  toggleCart();
+}
+
+function sendWhatsApp(){
+  const d=window._invoiceData;if(!d)return;
+  let msg=`🍊 *NUEVO PEDIDO #${d.orderNum}*\n👤 *Cliente:* ${d.name}\n📱 *Tel:* ${d.phone}\n📦 *Entrega:* ${d.delivery==='pickup'?'Recoger en tienda':'A domicilio'}\n\n*🛒 Orden:*\n`;
+  d.items.forEach(item=>{const tops=item.toppings.map(tid=>{const t=TOPPINGS.find(x=>x.id===tid);return t?t.name:'';}).filter(Boolean).join(', ');msg+=`• ${item.name}${tops?' (+'+tops+')':''} × ${item.qty} = $${((item.price+item.toppingCost)*item.qty).toFixed(2)}\n`;});
+  msg+=`\n💰 *TOTAL: $${d.total.toFixed(2)} MXN*\n📅 ${d.date}`;
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+}
+
+function closeInvoice(){
+  document.getElementById('invoice-overlay').classList.remove('open');
+  cart=[];selectedToppings=[];quantities={};
+  updateCartUI();updateBadge();renderAll();
+}
+
+function renderAll(){renderCards('licuados');renderCards('jugos');renderCards('cocteles');renderEspeciales();renderJerez();renderToppings();}
+renderAll();
+</script>
+</body>
+</html>
